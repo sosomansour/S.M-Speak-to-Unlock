@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang=”en”>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#172554">
+<meta charset=”UTF-8”>
+<meta name=”viewport” content=”width=device-width, initial-scale=1”>
+<meta name=”theme-color” content=”#172554”>
 <title>S.M | Speak to Unlock</title>
 <style>
 :root{--navy:#172554;--blue:#2563eb;--gold:#f4b942;--ink:#172033;--muted:#64748b;--paper:#f6f8fc;--white:#fff;--green:#15803d;--red:#b91c1c}
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#eef4ff,#fff8e9);color:var(--ink);min-height:100vh}
 .wrap{max-width:850px;margin:auto;padding:22px 16px 40px}.brand{text-align:center;padding:12px 0 22px}.brandmark{font-size:38px;line-height:1;font-weight:900;letter-spacing:3px;color:var(--navy)}.brandname{font-size:19px;font-weight:800;letter-spacing:2px;color:var(--blue);margin-top:8px}.tagline{font-size:11px;letter-spacing:2px;color:#9a6b12;margin-top:8px}.company{font-size:12px;color:var(--muted);margin-top:9px}
 .panel{background:var(--white);border-radius:22px;padding:26px;box-shadow:0 12px 36px #17255414;margin:12px 0}.hidden{display:none!important}h1,h2,h3{color:var(--navy);margin-top:0}h1{font-size:26px}p{line-height:1.55}.muted{color:var(--muted)}label{display:block;font-weight:700;margin:15px 0 7px}input{width:100%;padding:14px;border:1px solid #cbd5e1;border-radius:12px;font-size:16px}
-button{border:0;border-radius:12px;padding:13px 19px;font-weight:700;font-size:15px;cursor:pointer;background:var(--blue);color:white;margin:6px 5px 0 0}button.secondary{background:#e8eefb;color:var(--navy)}button.gold{background:var(--gold);color:#30220a}button:disabled{opacity:.45;cursor:not-allowed}
+Button{border:0;border-radius:12px;padding:13px 19px;font-weight:700;font-size:15px;cursor:pointer;background:var(--blue);color:white;margin:6px 5px 0 0}button.secondary{background:#e8eefb;color:var(--navy)}button.gold{background:var(--gold);color:#30220a}button:disabled{opacity:.45;cursor:not-allowed}
 .topline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:13px}.bar{height:9px;background:#e5eaf3;border-radius:99px;overflow:hidden;margin:14px 0 24px}.bar>div{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#f4b942);transition:width .25s}
 .stage{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:#9a6b12;font-weight:800}.prompt{font-size:clamp(30px,7vw,48px);font-weight:900;text-align:center;color:var(--navy);padding:25px 8px;overflow-wrap:anywhere}.hint{text-align:center;color:var(--muted);min-height:26px}.controls{text-align:center}.status{text-align:center;font-weight:700;min-height:26px;margin:12px 0}.status.good{color:var(--green)}.status.bad{color:var(--red)}.scoregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{background:#f1f5ff;border-radius:14px;padding:14px;text-align:center}.stat strong{display:block;font-size:25px;color:var(--navy)}.certificate{border:7px double #d7a83e;padding:25px;text-align:center;background:#fffdf6;border-radius:8px}.certificate .brandmark{font-size:30px}.certificate h2{letter-spacing:2px}.certname{font-size:30px;font-weight:800;color:#1d4ed8;margin:18px 0}.small{font-size:12px;color:var(--muted)}footer{text-align:center;color:#8490a5;font-size:11px;margin-top:20px}
 @media(max-width:560px){.panel{padding:20px 16px}.scoregrid{grid-template-columns:1fr 1fr}.topline{font-size:12px}}
@@ -18,156 +18,171 @@ button{border:0;border-radius:12px;padding:13px 19px;font-weight:700;font-size:1
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="brand">
-  <div class="brandmark">S.M</div>
-  <div class="brandname">SPEAK TO UNLOCK</div>
-  <div class="tagline">READ IT · SAY IT · UNLOCK IT</div>
-  <div class="company">S.M Translation &amp; Language Training</div>
+<div class=”wrap”>
+<header class=”brand”>
+  <div class=”brandmark”>S.M</div>
+  <div class=”brandname”>SPEAK TO UNLOCK</div>
+  <div class=”tagline”>READ IT · SAY IT · UNLOCK IT</div>
+  <div class=”company”>S.M Translation &amp; Language Training</div>
 </header>
 
-<section id="welcome" class="panel">
+<section id=”welcome” class=”panel”>
   <h1>Ready to unlock your speaking skills?</h1>
   <p>Read each word or sentence aloud. Say it clearly to unlock the next challenge. Complete all stages and receive your result certificate.</p>
-  <label for="playerName">Your full name</label>
-  <input id="playerName" maxlength="60" placeholder="Enter your name">
-  <div style="margin-top:18px"><button id="startBtn">Start the challenge</button></div>
-  <p class="small">For the best experience, open this page in Google Chrome and allow microphone access.</p>
-  <div id="supportMessage" class="status"></div>
+  <label for=”playerName”>Your full name</label>
+  <input id=”playerName” maxlength=”60” placeholder=”Enter your name”>
+  <div style=”margin-top:18px”><button id=”startBtn”>Start the challenge</button></div>
+  <p class=”small”>For the best experience, open this page in Google Chrome and allow microphone access.</p>
+  <div id=”supportMessage” class=”status”></div>
 </section>
 
-<section id="game" class="panel hidden">
-  <div class="topline"><span id="stageCounter">Stage 1</span><span id="itemCounter">1 / 30</span></div>
-  <div class="bar"><div id="progress"></div></div>
-  <div id="stageName" class="stage"></div>
-  <div id="prompt" class="prompt"></div>
-  <div id="instruction" class="hint">Press the microphone and say the text aloud.</div>
-  <div class="controls no-print">
-    <button id="listenBtn" class="gold">🎙 Speak now</button>
-    <button id="repeatBtn" class="secondary">Hear the word</button>
-    <button id="skipBtn" class="secondary">Skip</button>
+<section id=”game” class=”panel hidden”>
+  <div class=”topline”><span id=”stageCounter”>Stage 1</span><span id=”itemCounter”>1 / 30</span></div>
+  <div class=”bar”><div id=”progress”></div></div>
+  <div id=”stageName” class=”stage”></div>
+  <div id=”prompt” class=”prompt”></div>
+  <div id=”instruction” class=”hint”>Press the microphone and say the text aloud.</div>
+  <div class=”controls no-print”>
+    <button id=”listenBtn” class=”gold”>🎙 Speak now</button>
+    <button id=”repeatBtn” class=”secondary”>Hear the word</button>
+    <button id=”skipBtn” class=”secondary”>Skip</button>
   </div>
-  <div id="status" class="status" aria-live="polite"></div>
-  <div class="topline"><span id="attempts">Attempts: 0 / 3</span><span id="passed">Unlocked: 0</span></div>
+  <div id=”status” class=”status” aria-live=”polite”></div>
+  <div class=”topline”><span id=”attempts”>Attempts: 0 / 3</span><span id=”passed”>Unlocked: 0</span></div>
 </section>
 
-<section id="resultPanel" class="panel hidden">
-  <div class="no-print">
+<section id=”resultPanel” class=”panel hidden”>
+  <div class=”no-print”>
     <h1>Your challenge is complete!</h1>
-    <div class="scoregrid">
-      <div class="stat"><strong id="finalScore">0</strong><span>Score / 100</span></div>
-      <div class="stat"><strong id="finalLevel">Beginner</strong><span>Speaking level</span></div>
-      <div class="stat"><strong id="finalPassed">0/30</strong><span>Unlocked</span></div>
+    <div class=”scoregrid”>
+      <div class=”stat”><strong id=”finalScore”>0</strong><span>Score / 100</span></div>
+      <div class=”stat”><strong id=”finalLevel”>Beginner</strong><span>Speaking level</span></div>
+      <div class=”stat”><strong id=”finalPassed”>0/30</strong><span>Unlocked</span></div>
     </div>
-    <p id="saveStatus" class="status">Saving your result…</p>
+    <p id=”saveStatus” class=”status”>Saving your result…</p>
   </div>
-  <div class="certificate" id="certificate">
-    <div class="brandmark">S.M</div>
+  <div class=”certificate” id=”certificate”>
+    <div class=”brandmark”>S.M</div>
     <h2>SPEAK TO UNLOCK</h2>
     <p>Certificate of Challenge Completion</p>
     <p>This certificate is proudly presented to</p>
-    <div class="certname" id="certName"></div>
+    <div class=”certname” id=”certName”></div>
     <p>for completing the Interactive English Speaking Challenge.</p>
-    <h2 id="certScore"></h2>
-    <p id="certLevel"></p>
-    <p class="small">S.M Translation &amp; Language Training</p>
+    <h2 id=”certScore”></h2>
+    <p id=”certLevel”></p>
+    <p class=”small”>S.M Translation &amp; Language Training</p>
   </div>
-  <div class="no-print" style="text-align:center;margin-top:18px">
-    <button id="printBtn">Print / Save as PDF</button>
-    <button id="againBtn" class="secondary">Play again</button>
+  <div class=”no-print” style=”text-align:center;margin-top:18px”>
+    <button id=”printBtn”>Print / Save as PDF</button>
+    <button id=”againBtn” class=”secondary”>Play again</button>
   </div>
 </section>
 <footer>© S.M Translation &amp; Language Training</footer>
 </div>
 <script>
 /* Your Google Apps Script Web App URL is configured below. */
-const SAVE_ENDPOINT = "https://script.google.com/macros/s/AKfycbwe0AcnIp7c_E8RVw5HztWu5XexpNZ_0mgK4dINdq0ZECkTdT7Vdr91XhVuAwOSM5EN6A/exec";
+Const SAVE_ENDPOINT = https://script.google.com/macros/s/AKfycbwe0AcnIp7c_E8RVw5HztWu5XexpNZ_0mgK4dINdq0ZECkTdT7Vdr91XhVuAwOSM5EN6A/exec;
 
-const stages = [
- {name:"Word Warm-up",items:["apple","teacher","beautiful","family","comfortable","important","window","language","usually","together"]},
- {name:"Sound Challenge",items:["think","three","this","those","ship","sheep","measure","vision"]},
- {name:"Advanced Words",items:["environment","entrepreneur","pronunciation","particularly","opportunity","communication"]},
- {name:"Sentence Challenge",items:["I would like to improve my English speaking skills.","Practice makes progress, so keep trying every day.","The weather is beautiful, and we are going for a walk.","Could you please repeat that sentence more slowly?","Learning a new language opens doors to different cultures.","Confident speakers listen carefully and express their ideas clearly."]}
+Const stages = [
+ {name:”Word Warm-up”,items:[“apple”,”teacher”,”beautiful”,”family”,”comfortable”,”important”,”window”,”language”,”usually”,”together”]},
+ {name:”Sound Challenge”,items:[“think”,”three”,”this”,”those”,”ship”,”sheep”,”measure”,”vision”]},
+ {name:”Advanced Words”,items:[“environment”,”entrepreneur”,”pronunciation”,”particularly”,”opportunity”,”communication”]},
+ {name:”Sentence Challenge”,items:[“I would like to improve my English speaking skills.”,”Practice makes progress, so keep trying every day.”,”The weather is beautiful, and we are going for a walk.”,”Could you please repeat that sentence more slowly?”,”Learning a new language opens doors to different cultures.”,”Confident speakers listen carefully and express their ideas clearly.”]}
 ];
-const flat = stages.flatMap((s,si)=>s.items.map((item)=>({text:item,stage:s.name,stageIndex:si})));
-let player="", index=0, attempts=0, passed=0, finished=false, recognition=null, busy=false;
-const $=id=>document.getElementById(id);
-const show=(id)=>$(id).classList.remove("hidden");
-const hide=(id)=>$(id).classList.add("hidden");
-function setStatus(msg,type=""){ $("status").textContent=msg; $("status").className="status "+type; }
-function speechSupported(){return !!(window.SpeechRecognition||window.webkitSpeechRecognition);}
-function startGame(){
- player=$("playerName").value.trim();
- if(!player){$("supportMessage").textContent="Please enter your name first.";return;}
- if(!speechSupported()){$("supportMessage").textContent="Speech recognition is not supported in this browser. Please use Google Chrome.";return;}
- try{
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  recognition=new SR(); recognition.lang="en-US"; recognition.interimResults=false; recognition.maxAlternatives=3;
-  recognition.onresult=e=>{busy=false;const said=e.results[0][0].transcript||"";checkSpeech(said);};
-  recognition.onerror=e=>{busy=false;let msg=e.error==="not-allowed"?"Microphone permission was denied. Allow microphone access for this website in Chrome settings.":e.error==="no-speech"?"No speech was detected. Please try again.":"Speech recognition error: "+e.error;setStatus(msg,"bad");$("listenBtn").disabled=false;};
-  recognition.onend=()=>{busy=false;$("listenBtn").disabled=false;};
-  hide("welcome");show("game");renderItem();
- }catch(err){$("supportMessage").textContent="Your browser could not start speech recognition. Please try Chrome.";}
+Const flat = stages.flatMap((s,si)=>s.items.map((item)=>({text:item,stage:s.name,stageIndex:si})));
+Let player=””, index=0, attempts=0, passed=0, finished=false, recognition=null, busy=false;
+Const $=id=>document.getElementById(id);
+Const show=(id)=>$(id).classList.remove(“hidden”);
+Const hide=(id)=>$(id).classList.add(“hidden”);
+Function setStatus(msg,type=””){ $(“status”).textContent=msg; $(“status”).className=”status “+type; }
+Function speechSupported(){return !!(window.SpeechRecognition||window.webkitSpeechRecognition);}
+Function startGame(){
+ Player=$(“playerName”).value.trim();
+ If(!player){$(“supportMessage”).textContent=”Please enter your name first.”;return;}
+ If(!speechSupported()){$(“supportMessage”).textContent=”Speech recognition is not supported in this browser. Please use Google Chrome.”;return;}
+ Try{
+  Const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  Recognition=new SR(); recognition.lang=”en-US”; recognition.interimResults=false; recognition.maxAlternatives=5;
+  Recognition.onresult=e=>{busy=false;const alternatives=Array.from(e.results[0]||[]).map(a=>({text:a.transcript||””,confidence:Number(a.confidence)||0}));checkSpeech(alternatives);};
+  Recognition.onerror=e=>{busy=false;let msg=e.error===”not-allowed”?”Microphone permission was denied. Allow microphone access for this website in Chrome settings.”:e.error===”no-speech”?”No speech was detected. Please try again.”:”Speech recognition error: “+e.error;setStatus(msg,”bad”);$(“listenBtn”).disabled=false;};
+  Recognition.onend=()=>{busy=false;$(“listenBtn”).disabled=finished||attempts>=3;};
+  Hide(“welcome”);show(“game”);renderItem();
+ }catch(err){$(“supportMessage”).textContent=”Your browser could not start speech recognition. Please try Chrome.”;}
 }
-function renderItem(){
- if(index>=flat.length){finishGame();return;}
- const item=flat[index], stage=stages[item.stageIndex];
- $("stageCounter").textContent="Stage "+(item.stageIndex+1)+" of "+stages.length;
- $("itemCounter").textContent=(index+1)+" / "+flat.length;
- $("progress").style.width=(index/flat.length*100)+"%";
- $("stageName").textContent=item.stage;
- $("prompt").textContent=item.text;
- $("instruction").textContent="Press “Speak now” and say the text aloud.";
- $("attempts").textContent="Attempts: "+attempts+" / 3";
- $("passed").textContent="Unlocked: "+passed;
- setStatus("");
- $("listenBtn").disabled=false;
+Function renderItem(){
+ If(index>=flat.length){finishGame();return;}
+ Const item=flat[index], stage=stages[item.stageIndex];
+ $(“stageCounter”).textContent=”Stage “+(item.stageIndex+1)+” of “+stages.length;
+ $(“itemCounter”).textContent=(index+1)+” / “+flat.length;
+ $(“progress”).style.width=(index/flat.length*100)+”%”;
+ $(“stageName”).textContent=item.stage;
+ $(“prompt”).textContent=item.text;
+ $(“instruction”).textContent=”Press “Speak now” and say the text aloud.”;
+ $(“attempts”).textContent=”Attempts: “+attempts+” / 3”;
+ $(“passed”).textContent=”Unlocked: “+passed;
+ setStatus(“”);
+ $(“listenBtn”).disabled=false;
 }
-function normalize(s){return s.toLowerCase().replace(/[^a-z0-9\s']/g," ").replace(/\s+/g," ").trim();}
-function similarity(a,b){
- a=normalize(a);b=normalize(b);if(a===b)return 1;if(!a||!b)return 0;
- const prev=Array.from({length:b.length+1},(_,i)=>i);
- for(let i=1;i<=a.length;i++){let cur=[i];for(let j=1;j<=b.length;j++)cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));for(let j=0;j<=b.length;j++)prev[j]=cur[j];}
- return 1-prev[b.length]/Math.max(a.length,b.length);
+Function normalize(s){return s.toLowerCase().replace(/[^a-z0-9\s’]/g,” “).replace(/\s+/g,” “).trim();}
+Function similarity(a,b){
+ A=normalize(a);b=normalize(b);if(a===b)return 1;if(!a||!b)return 0;
+ Const prev=Array.from({length:b.length+1},(_,i)=>i);
+ For(let i=1;i<=a.length;i++){let cur=[i];for(let j=1;j<=b.length;j++)cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));for(let j=0;j<=b.length;j++)prev[j]=cur[j];}
+ Return 1-prev[b.length]/Math.max(a.length,b.length);
 }
-function checkSpeech(transcript){
- const target=flat[index].text, score=similarity(transcript,target), threshold=target.split(" ").length>1?.82:.78;
- if(score>=threshold){passed++;setStatus("Excellent! Challenge unlocked. ✓","good");$("instruction").textContent="You said: "+transcript;setTimeout(()=>{index++;attempts=0;renderItem();},850);}
- else{attempts++;setStatus("Not quite. You said: “"+transcript+"”. Try again!","bad");$("instruction").textContent="Listen carefully and try to say the full text.";
-  $("attempts").textContent="Attempts: "+attempts+" / 3";
-  if(attempts>=3){$("instruction").textContent="You can move on and try the next challenge.";}}
+Function checkSpeech(alternatives){
+ Const target=normalize(flat[index].text);
+ Const matched=alternatives.find(a=>normalize(a.text)===target);
+ If(matched){
+  Passed++;
+  setStatus(“Excellent! Challenge unlocked. ✓”,”good”);
+  $(“instruction”).textContent=”Recognized: “+matched.text;
+  $(“listenBtn”).disabled=true;
+  setTimeout(()=>{index++;attempts=0;renderItem();},850);
+ }else{
+  Const heard=alternatives.length?alternatives[0].text:””;
+  setStatus(heard?(“Not quite. The words recognized were: “”+heard+””. Please try again.”):”I couldn’t recognize the full text. Please try again.”,”bad”);
+  $(“instruction”).textContent=”Try to say the complete word or sentence clearly.”;
+  $(“attempts”).textContent=”Attempts: “+attempts+” / 3”;
+  If(attempts>=3){
+   $(“instruction”).textContent=”You have used all 3 attempts. Press Skip to continue.”;
+   $(“listenBtn”).disabled=true;
+  }
+ }
 }
-function speakTarget(){if(!("speechSynthesis" in window)){setStatus("Audio playback is not available in this browser.","bad");return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(flat[index].text);u.lang="en-US";speechSynthesis.speak(u);}
-function listen(){
- if(busy||finished)return;
- if(!recognition){setStatus("Speech recognition is not ready. Refresh and try again.","bad");return;}
- attempts++;$("attempts").textContent="Attempts: "+attempts+" / 3";
- busy=true;$("listenBtn").disabled=true;setStatus("Listening… Speak clearly now.");
- try{recognition.start();}catch(e){busy=false;$("listenBtn").disabled=false;setStatus("Please wait a moment and try again.","bad");}
+Function speakTarget(){if(!(“speechSynthesis” in window)){setStatus(“Audio playback is not available in this browser.”,”bad”);return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(flat[index].text);u.lang=”en-US”;speechSynthesis.speak(u);}
+Function listen(){
+ If(busy||finished||attempts>=3)return;
+ If(!recognition){setStatus(“Speech recognition is not ready. Refresh and try again.”,”bad”);return;}
+ Attempts++;$(“attempts”).textContent=”Attempts: “+attempts+” / 3”;
+ Busy=true;$(“listenBtn”).disabled=true;setStatus(“Listening… Speak clearly now.”);
+ Try{recognition.start();}catch€{busy=false;$(“listenBtn”).disabled=attempts>=3;setStatus(“Please wait a moment and try again.”,”bad”);}
 }
-function skip(){index++;attempts=0;renderItem();}
-function levelFor(s){if(s>=90)return"Expert";if(s>=80)return"Advanced";if(s>=70)return"Upper-Intermediate";if(s>=60)return"Intermediate";if(s>=40)return"Developing";return"Beginner";}
-function finishGame(){
- finished=true;hide("game");show("resultPanel");const score=Math.round(passed/flat.length*100),level=levelFor(score);
- $("finalScore").textContent=score;$("finalLevel").textContent=level;$("finalPassed").textContent=passed+"/"+flat.length;
- $("certName").textContent=player;$("certScore").textContent=score+" / 100";$("certLevel").textContent="Speaking Challenge Level: "+level;
- $("progress").style.width="100%";saveResult(score,level);
+Function skip(){index++;attempts=0;renderItem();}
+Function levelFor(s){if(s>=90)return”Expert”;if(s>=80)return”Advanced”;if(s>=70)return”Upper-Intermediate”;if(s>=60)return”Intermediate”;if(s>=40)return”Developing”;return”Beginner”;}
+Function finishGame(){
+ Finished=true;hide(“game”);show(“resultPanel”);const score=Math.round(passed/flat.length*100),level=levelFor(score);
+ $(“finalScore”).textContent=score;$(“finalLevel”).textContent=level;$(“finalPassed”).textContent=passed+”/”+flat.length;
+ $(“certName”).textContent=player;$(“certScore”).textContent=score+” / 100”;$(“certLevel”).textContent=”Speaking Challenge Level: “+level;
+ $(“progress”).style.width=”100%”;saveResult(score,level);
 }
-async function saveResult(score,level){
- $("saveStatus").textContent="Saving your result…";
- try{
-  const data=new URLSearchParams({name:player,score:String(score),level,unlocked:String(passed),total:String(flat.length),date:new Date().toISOString()});
-  await fetch(SAVE_ENDPOINT,{method:"POST",mode:"no-cors",body:data});
-  $("saveStatus").textContent="Your result has been sent for saving.";
- }catch(e){$("saveStatus").textContent="Your certificate is ready. Result saving could not be confirmed; please keep your certificate.";}
+Async function saveResult(score,level){
+ $(“saveStatus”).textContent=”Saving your result…”;
+ Try{
+  Const data=new URLSearchParams({name:player,score:String(score),level,unlocked:String(passed),total:String(flat.length),date:new Date().toISOString()});
+  Await fetch(SAVE_ENDPOINT,{method:”POST”,mode:”no-cors”,body:data});
+  $(“saveStatus”).textContent=”Your result has been sent for saving.”;
+ }catch€{$(“saveStatus”).textContent=”Your certificate is ready. Result saving could not be confirmed; please keep your certificate.”;}
 }
-$("startBtn").addEventListener("click",startGame);
-$("listenBtn").addEventListener("click",listen);
-$("repeatBtn").addEventListener("click",speakTarget);
-$("skipBtn").addEventListener("click",skip);
-$("printBtn").addEventListener("click",()=>window.print());
-$("againBtn").addEventListener("click",()=>location.reload());
-if(!speechSupported())$("supportMessage").textContent="This browser does not support speech recognition. Please open the game in Google Chrome.";
+$(“startBtn”).addEventListener(“click”,startGame);
+$(“listenBtn”).addEventListener(“click”,listen);
+$(“repeatBtn”).addEventListener(“click”,speakTarget);
+$(“skipBtn”).addEventListener(“click”,skip);
+$(“printBtn”).addEventListener(“click”,()=>window.print());
+$(“againBtn”).addEventListener(“click”,()=>location.reload());
+If(!speechSupported())$(“supportMessage”).textContent=”This browser does not support speech recognition. Please open the game in Google Chrome.”;
 </script>
 </body>
 </html>
+
+
